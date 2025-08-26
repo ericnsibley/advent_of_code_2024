@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Pick a day:</p>
+<ul>
+    {% for d in days %}
+        <li><a href="/day/{{ d }}">Day {{ "%02d"|format(d) }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

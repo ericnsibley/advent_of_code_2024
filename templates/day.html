@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Day {{ "%02d"|format(day) }}</h2>
+
+<form id="solve-form" hx-post="/day/{{ day }}/solve" hx-target="#result" hx-swap="innerHTML">
+    <label>Input (paste or upload):</label><br/>
+    <textarea name="input_text" rows="10" style="width:100%"></textarea>
+    <div style="margin:.5rem 0">
+        <input type="file" name="input_file" />
+    </div>
+    <div>
+        {% for p in parts %}
+        <button type="submit" name="part" value="{{ p }}">Solve Part {{ p }}</button>
+        {% endfor %}
+    </div>
+</form>
+
+<div id="result" style="margin-top:1rem; border-top:1px solid #ddd; padding-top:1rem"></div>
+
+{% endblock %}
