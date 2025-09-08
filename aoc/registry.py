@@ -7,6 +7,7 @@ REGISTRY: Dict[Tuple[int, int], Solver] = {}
 def register(day: int, part: int):
     def deco(fn: Solver):
         REGISTRY[(day, part)] = fn
+        print(f"Registered soln for day {day} pt {part}")
         return fn
     return deco
 
